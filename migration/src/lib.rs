@@ -31,7 +31,7 @@ pub async fn create_db_conn(url: String) -> DatabaseConnection {
 }
 
 pub async fn create_schemas(conn: &DatabaseConnection) {
-    conn.execute(Statement::from_string(
+    conn.execute_raw(Statement::from_string(
         DatabaseBackend::Postgres,
         "CREATE SCHEMA IF NOT EXISTS ronin;".to_owned()))
         .await.expect("Couldn't create ronin schema");
